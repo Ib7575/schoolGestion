@@ -1,0 +1,87 @@
+{% extends 'school/base.html' %}
+
+{% block content %}
+<div class="relative py-20 overflow-hidden">
+    <!-- Decorative background elements -->
+    <div
+        class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-indigo-100/30 blur-3xl rounded-full -z-10">
+    </div>
+
+    <div class="text-center relative z-10">
+        <div
+            class="inline-flex items-center gap-2 px-4 py-2 bg-white rounded-full shadow-sm border border-indigo-50 mb-8 animate-bounce">
+            <span class="flex h-2 w-2 rounded-full bg-indigo-600"></span>
+            <span class="text-xs font-bold text-indigo-900 uppercase tracking-widest">Nouvelle Version 2.0</span>
+        </div>
+
+        <h1 class="text-6xl md:text-7xl font-extrabold text-indigo-950 mb-8 tracking-tighter leading-tight">
+            L'excellence scolaire <br>
+            <span
+                class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600">réinventée.</span>
+        </h1>
+
+        <p class="text-xl text-slate-500 mb-12 max-w-2xl mx-auto font-medium">
+            La plateforme intelligente qui connecte étudiants et professeurs <br class="hidden md:block">
+            pour une gestion académique fluide et moderne.
+        </p>
+
+        <div class="flex flex-col sm:flex-row justify-center gap-6">
+            {% if user.is_authenticated %}
+            <a href="{% url 'dashboard' %}"
+                class="bg-indigo-600 text-white px-10 py-4 rounded-2xl font-bold shadow-xl shadow-indigo-200 hover:bg-indigo-700 hover:scale-105 transition-all flex items-center justify-center gap-2">
+                Mon Tableau de Bord <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+            </a>
+            {% else %}
+            <a href="{% url 'login' %}"
+                class="bg-indigo-600 text-white px-10 py-4 rounded-2xl font-bold shadow-xl shadow-indigo-200 hover:bg-indigo-700 hover:scale-105 transition-all flex items-center justify-center gap-2">
+                Se Connecter <i data-lucide="log-in" class="w-5 h-5"></i>
+            </a>
+            {% endif %}
+
+            <a href="{% url 'register_etudiant' %}"
+                class="glass px-10 py-4 rounded-2xl font-bold text-indigo-950 hover:bg-white transition-all flex items-center justify-center gap-2">
+                <i data-lucide="graduation-cap" class="w-5 h-5 text-indigo-600"></i> Inscription Étudiant
+            </a>
+            <a href="{% url 'register_professeur' %}"
+                class="glass px-10 py-4 rounded-2xl font-bold text-indigo-950 hover:bg-white transition-all flex items-center justify-center gap-2">
+                <i data-lucide="briefcase" class="w-5 h-5 text-indigo-600"></i> Inscription Professeur
+            </a>
+        </div>
+    </div>
+
+    <!-- Feature section -->
+    <div class="mt-32 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="glass p-8 rounded-[2rem] shadow-xl hover:translate-y-[-8px] transition-all duration-300">
+            <div class="bg-indigo-50 w-14 h-14 rounded-2xl flex items-center justify-center text-indigo-600 mb-6">
+                <i data-lucide="bar-chart-3" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-xl font-bold text-indigo-950 mb-3">Suivi Analytique</h3>
+            <p class="text-slate-500 leading-relaxed text-sm">Visualisez vos progrès avec des graphiques clairs et des
+                calculs de moyenne en temps réel.</p>
+        </div>
+
+        <div class="glass p-8 rounded-[2rem] shadow-xl hover:translate-y-[-8px] transition-all duration-300">
+            <div
+                class="bg-emerald-50 w-14 h-14 rounded-2xl flex items-center justify-center text-emerald-600 mb-6 font-bold">
+                <i data-lucide="users" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-xl font-bold text-indigo-950 mb-3">Espace collaboratif</h3>
+            <p class="text-slate-500 leading-relaxed text-sm">Une interface dédiée aux professeurs pour gérer les
+                classes et les notes avec simplicité.</p>
+        </div>
+
+        <div
+            class="glass p-8 rounded-[2rem] shadow-xl hover:translate-y-[-8px] transition-all duration-300 relative overflow-hidden group">
+            <div class="bg-amber-50 w-14 h-14 rounded-2xl flex items-center justify-center text-amber-600 mb-6">
+                <i data-lucide="shield-check" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-xl font-bold text-indigo-950 mb-3">Sécurité & Fiabilité</h3>
+            <p class="text-slate-500 leading-relaxed text-sm">Vos données sont protégées et accessibles 24/7 sur tous
+                vos appareils.</p>
+            <div class="absolute -right-4 -bottom-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                <i data-lucide="sparkles" class="w-24 h-24"></i>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

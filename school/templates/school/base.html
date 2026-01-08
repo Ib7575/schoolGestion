@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Schools - Excellence Académique{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f4ff',
+                            100: '#d9e2ff',
+                            500: '#4f46e5',
+                            600: '#4338ca',
+                            700: '#3730a3',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at top right, #e0e7ff, transparent),
+                radial-gradient(circle at bottom left, #f5f3ff, transparent);
+        }
+    </style>
+</head>
+
+<body class="bg-indigo-50/30 text-slate-900 flex flex-col min-h-screen font-sans hero-gradient">
+    <nav class="glass sticky top-0 z-50 px-4 py-3 mb-6">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="bg-indigo-600 p-2 rounded-xl shadow-lg shadow-indigo-200">
+                    <i data-lucide="graduation-cap" class="text-white w-6 h-6"></i>
+                </div>
+                <a href="{% url 'home' %}" class="font-bold text-2xl tracking-tight text-indigo-950">Schools</a>
+            </div>
+
+            <div class="hidden md:flex items-center gap-6">
+                <a href="{% url 'home' %}"
+                    class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors">Accueil</a>
+
+                {% if user.is_authenticated %}
+                <a href="{% url 'dashboard' %}"
+                    class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors">Tableau de
+                    Bord</a>
+                <div class="h-4 w-px bg-slate-200"></div>
+                <div class="flex items-center gap-3">
+                    <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                        {{ request.user.first_name|default:request.user.username }}
+                    </span>
+                    <form action="{% url 'logout' %}" method="post" class="inline">
+                        {% csrf_token %}
+                        <button type="submit"
+                            class="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all">
+                            <i data-lucide="log-out" class="w-5 h-5"></i>
+                        </button>
+                    </form>
+                </div>
+                {% else %}
+                <a href="{% url 'login' %}"
+                    class="text-sm font-medium text-slate-600 hover:text-indigo-600 px-4 py-2">Connexion</a>
+                <div class="relative group">
+                    <button
+                        class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow-indigo-200 shadow-lg hover:bg-indigo-700 transition-all flex items-center gap-2">
+                        Inscription <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                    </button>
+                    <div
+                        class="absolute right-0 top-full pt-2 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-50">
+                        <div class="glass w-48 rounded-2xl p-2 shadow-2xl">
+                            <a href="{% url 'register_etudiant' %}"
+                                class="flex items-center gap-3 px-4 py-3 text-sm font-bold text-indigo-900 hover:bg-indigo-50/50 rounded-xl transition-colors group/item">
+                                <i data-lucide="graduation-cap"
+                                    class="w-5 h-5 text-indigo-400 group-hover/item:text-indigo-600"></i> Étudiant
+                            </a>
+                            <a href="{% url 'register_professeur' %}"
+                                class="flex items-center gap-3 px-4 py-3 text-sm text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 rounded-xl transition-colors">
+                                <i data-lucide="briefcase" class="w-4 h-4"></i> Professeur
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex-grow w-full">
+        {% if messages %}
+        <div class="mb-6 space-y-2">
+            {% for message in messages %}
+            <div
+                class="p-4 rounded-2xl flex items-center gap-3 {% if message.tags == 'success' %}bg-emerald-50 text-emerald-700 border border-emerald-100{% else %}bg-amber-50 text-amber-700 border border-amber-100{% endif %} shadow-sm">
+                <i data-lucide="{% if message.tags == 'success' %}check-circle{% else %}alert-circle{% endif %}"
+                    class="w-5 h-5"></i>
+                <span class="text-sm font-medium">{{ message }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer class="mt-20 py-10 border-t border-indigo-100/50">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-2">
+                <i data-lucide="graduation-cap" class="text-indigo-400 w-5 h-5"></i>
+                <span class="font-bold text-slate-400 tracking-tight">Schools</span>
+            </div>
+            <p class="text-sm text-slate-400">&copy; 2024 Schools App. Conçu avec excellence.</p>
+            <div class="flex gap-4">
+                <a href="#" class="text-slate-400 hover:text-indigo-600 transition-colors"><i data-lucide="twitter"
+                        class="w-5 h-5"></i></a>
+                <a href="#" class="text-slate-400 hover:text-indigo-600 transition-colors"><i data-lucide="github"
+                        class="w-5 h-5"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

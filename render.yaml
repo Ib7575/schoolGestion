@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: school-gestion
+    env: python
+    buildCommand: ./build.sh
+    startCommand: gunicorn schools.wsgi:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: DATABASE_URL
+        value: sqlite:///db.sqlite3 # Utilisation temporaire de SQLite, Render recommande PostgreSQL pour le long terme
