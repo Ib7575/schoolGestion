@@ -4,6 +4,7 @@ services:
     env: python
     buildCommand: ./build.sh
     startCommand: gunicorn schools.wsgi:application
+    plan: free
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.0
